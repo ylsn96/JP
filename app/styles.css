@@ -726,7 +726,117 @@ body.hide-pitch .pitch-box { display: none; }
     box-shadow: 4px 0 20px rgba(0,0,0,0.12);
   }
   .sidebar.open { left: 0; }
-  .mobile-menu-btn { display: inline-flex; padding: 6px 10px; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.42);
+    z-index: 40;
+    backdrop-filter: blur(2px);
+  }
+  .sidebar-backdrop.open { display: block; }
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    font-size: 18px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
   .vocab-grid { grid-template-columns: 1fr; }
-  .dialogue-line { grid-template-columns: 1fr; }
+  .dialogue-line { grid-template-columns: 1fr; gap: 8px; }
+  .speaker-tag { justify-self: start; }
+}
+
+/* Dedicated Mobile Optimization: iPhone 15 Pro (393px) & Redmi K70 Ultra (~411-440px) */
+button, label, select, .quiz-opt, .flashcard-box {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pitch-box { flex-wrap: wrap; max-width: 100%; }
+.pitch-moras { flex-wrap: wrap; }
+.tab-bar { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tab-bar::-webkit-scrollbar { display: none; }
+
+@media (max-width: 600px) {
+  body { overflow-x: hidden; }
+  .sidebar {
+    width: min(84vw, 310px);
+    left: -100vw;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .sidebar-filter select { font-size: 16px; min-height: 42px; }
+  .topbar {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px;
+    gap: 10px;
+  }
+  .topbar h2 { font-size: 17px; line-height: 1.35; }
+  .lesson-subtitle { font-size: 12.5px; line-height: 1.45; }
+  .topbar-controls {
+    width: 100%;
+    gap: 6px;
+  }
+  .toggle-pill {
+    padding: 6px 10px;
+    font-size: 12.5px;
+    min-height: 36px;
+  }
+  .btn-speed, .btn-complete {
+    min-height: 36px;
+    font-size: 12.5px;
+    padding: 6px 10px;
+  }
+  .btn-complete { margin-left: auto; }
+  .tab-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 0 10px;
+    gap: 2px;
+    box-shadow: 0 2px 6px rgba(27, 36, 48, 0.04);
+  }
+  .tab-btn {
+    padding: 11px 10px;
+    font-size: 13px;
+  }
+  .content-wrap {
+    padding: 14px 12px 24px;
+  }
+  .card, .vocab-card, .quiz-item {
+    padding: 14px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+  .jp-tok .base { font-size: 18px; }
+  .jp-line.sm .jp-tok .base { font-size: 16px; }
+  .jp-line.lg .jp-tok .base { font-size: 21px; }
+  .btn-audio {
+    min-height: 34px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+  .quiz-options { grid-template-columns: 1fr; }
+  .quiz-opt { min-height: 44px; padding: 11px 13px; }
+  .flashcard-box {
+    padding: 24px 16px;
+    min-height: 230px;
+  }
+  .lesson-footer {
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+  .footer-hint { display: none; }
+  .lesson-footer .btn-secondary,
+  .lesson-footer .btn-primary {
+    flex: 1;
+    min-height: 44px;
+    font-size: 14px;
+  }
 }

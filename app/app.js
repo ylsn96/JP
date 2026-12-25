@@ -219,6 +219,8 @@
         saveState();
         renderAll();
         document.getElementById("sidebar").classList.remove("open");
+        const bd = document.getElementById("sidebar-backdrop");
+        if (bd) bd.classList.remove("open");
       });
     });
 
@@ -664,8 +666,20 @@
     });
 
     document.getElementById("btn-toggle-sidebar").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("open");
+      const sb = document.getElementById("sidebar");
+      const bd = document.getElementById("sidebar-backdrop");
+      const opening = !sb.classList.contains("open");
+      sb.classList.toggle("open", opening);
+      if (bd) bd.classList.toggle("open", opening);
     });
+
+    const backdropEl = document.getElementById("sidebar-backdrop");
+    if (backdropEl) {
+      backdropEl.addEventListener("click", () => {
+        document.getElementById("sidebar").classList.remove("open");
+        backdropEl.classList.remove("open");
+      });
+    }
 
     document.getElementById("btn-export-progress").addEventListener("click", () => {
       const payload = {
