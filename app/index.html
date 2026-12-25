@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本語 N5→N1 职场实用学习室</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">日</div>
+        <div>
+          <h1>日本語 N5→N1</h1>
+          <p class="brand-sub">生活・职场实用向｜每日 45–60 分钟</p>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <span>学习进度</span>
+          <strong id="progress-ratio">0 / 0 课</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-actions">
+          <button class="btn-ghost btn-xs" id="btn-export-progress" title="导出 progress.json 同步到本地">导出进度</button>
+          <label class="btn-ghost btn-xs" title="导入本地 progress.json">
+            导入进度
+            <input type="file" id="input-import-progress" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="sidebar-filter">
+        <select id="level-filter" aria-label="级别筛选">
+          <option value="ALL">全部级别 (N5–N1)</option>
+          <option value="N5">N5 筑基与礼貌体</option>
+          <option value="N4">N4 进阶与基础敬语</option>
+          <option value="N3">N3 实用与职场沟通</option>
+          <option value="N2">N2 商务胜任</option>
+          <option value="N1">N1 精通冲刺</option>
+        </select>
+      </div>
+
+      <nav class="lesson-list" id="lesson-list" aria-label="课程列表"></nav>
+    </aside>
+
+    <!-- Main workspace -->
+    <main class="main-area">
+      <!-- Top Control Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn-icon mobile-menu-btn" id="btn-toggle-sidebar" title="切换课程目录">☰</button>
+          <div>
+            <div class="lesson-badges" id="lesson-badges"></div>
+            <h2 id="lesson-title">加载中...</h2>
+            <p class="lesson-subtitle" id="lesson-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <label class="toggle-pill" title="在所有假名和汉字上方/下方显示罗马音">
+            <input type="checkbox" id="toggle-romaji" checked />
+            <span>罗马音</span>
+          </label>
+          <label class="toggle-pill" title="在汉字上方显示假名读音（振假名）">
+            <input type="checkbox" id="toggle-furigana" checked />
+            <span>振假名</span>
+          </label>
+          <label class="toggle-pill" title="显示东京标准语声调编号与高低音阶折线">
+            <input type="checkbox" id="toggle-pitch" checked />
+            <span>声调</span>
+          </label>
+          <button class="btn-speed" id="btn-speed" title="切换日语朗读语速">语速 1.0x</button>
+          <button class="btn-complete" id="btn-complete">✓ 标记今日完成</button>
+        </div>
+      </header>
+
+      <!-- Section Tabs -->
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="review">1. 间隔复习 <span class="tab-badge" id="badge-review">0</span></button>
+        <button class="tab-btn" data-tab="vocab">2. 核心词汇 &amp; 声调 <span class="tab-badge" id="badge-vocab">0</span></button>
+        <button class="tab-btn" data-tab="grammar">3. 语法 &amp; 敬语 <span class="tab-badge" id="badge-grammar">0</span></button>
+        <button class="tab-btn" data-tab="dialogue">4. 职场/生活对话</button>
+        <button class="tab-btn" data-tab="flashcards">5. 声调闪卡</button>
+        <button class="tab-btn" data-tab="quiz">6. 随堂小测 <span class="tab-badge" id="badge-quiz">0</span></button>
+      </div>
+
+      <!-- Content Panels -->
+      <section class="content-wrap">
+        <div class="tab-panel active" id="panel-review"></div>
+        <div class="tab-panel" id="panel-vocab"></div>
+        <div class="tab-panel" id="panel-grammar"></div>
+        <div class="tab-panel" id="panel-dialogue"></div>
+        <div class="tab-panel" id="panel-flashcards"></div>
+        <div class="tab-panel" id="panel-quiz"></div>
+      </section>
+
+      <footer class="lesson-footer">
+        <button class="btn-secondary" id="btn-prev-day">← 上一课</button>
+        <span class="footer-hint" id="footer-hint">提示：点击任意 🔊 图标可听日语朗读；熟练后可在右上角一键关闭「罗马音」。</span>
+        <button class="btn-primary" id="btn-next-day">下一课 →</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Registry & Data Scripts (file:// zero-CORS compatible) -->
+  <script>
+    window.JP_LESSONS = [];
+    window.JP_MANIFEST = null;
+  </script>
+  <script src="../data/manifest.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
