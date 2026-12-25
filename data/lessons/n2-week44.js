@@ -420,7 +420,7 @@
           "examples": [
             {
               "tokens": [
-                { "text": "今週中", "reading": "こんしゅうちゅう", "romaji": "Konshuuchuu" },
+                { "text": "今週中", "reading": "こんしゅうじゅう", "romaji": "Konshuujuu" },
                 { "text": "の", "reading": "の", "romaji": "no" },
                 { "text": "納品", "reading": "のうひん", "romaji": "nouhin" },
                 { "text": "というのは", "reading": "というのは", "romaji": "to iu no wa" },

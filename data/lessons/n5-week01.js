@@ -24,7 +24,7 @@
                                                                         "surface":  "箸（はし）",
                                                                         "reading":  "はし",
                                                                         "romaji":  "hashi",
-                                                                        "speak_text":  "箸が",
+                                                                        "speak_text":  "箸",
                                                                         "pitch":  1,
                                                                         "pitch_label":  "①",
                                                                         "meaning":  "筷子（头高型：は↑し↓が↓）"
@@ -33,7 +33,7 @@
                                                                         "surface":  "橋（はし）",
                                                                         "reading":  "はし",
                                                                         "romaji":  "hashi",
-                                                                        "speak_text":  "橋が",
+                                                                        "speak_text":  "橋",
                                                                         "pitch":  2,
                                                                         "pitch_label":  "②",
                                                                         "meaning":  "桥（尾高型：は↓し↑が↓）"
@@ -42,7 +42,7 @@
                                                                         "surface":  "雨（あめ）",
                                                                         "reading":  "あめ",
                                                                         "romaji":  "ame",
-                                                                        "speak_text":  "雨が",
+                                                                        "speak_text":  "雨",
                                                                         "pitch":  1,
                                                                         "pitch_label":  "①",
                                                                         "meaning":  "雨（头高型：あ↑め↓が↓）"
@@ -51,7 +51,7 @@
                                                                         "surface":  "飴（あめ）",
                                                                         "reading":  "あめ",
                                                                         "romaji":  "ame",
-                                                                        "speak_text":  "飴が",
+                                                                        "speak_text":  "飴",
                                                                         "pitch":  0,
                                                                         "pitch_label":  "⓪",
                                                                         "meaning":  "糖果（平板型：あ↓め↑が↑）"
@@ -2871,7 +2871,7 @@
                                                                         "surface":  "鼻（はな）",
                                                                         "reading":  "はな",
                                                                         "romaji":  "hana",
-                                                                        "speak_text":  "鼻が",
+                                                                        "speak_text":  "鼻",
                                                                         "pitch":  0,
                                                                         "pitch_label":  "⓪",
                                                                         "meaning":  "鼻子（平板型：は↓な↑が↑）"
@@ -2880,7 +2880,7 @@
                                                                         "surface":  "花（はな）",
                                                                         "reading":  "はな",
                                                                         "romaji":  "hana",
-                                                                        "speak_text":  "花が",
+                                                                        "speak_text":  "花",
                                                                         "pitch":  2,
                                                                         "pitch_label":  "②",
                                                                         "meaning":  "花（尾高型：は↓な↑が↓）"
@@ -2889,7 +2889,7 @@
                                                                         "surface":  "日本（にほん）",
                                                                         "reading":  "にほん",
                                                                         "romaji":  "nihon",
-                                                                        "speak_text":  "日本が",
+                                                                        "speak_text":  "日本",
                                                                         "pitch":  2,
                                                                         "pitch_label":  "②",
                                                                         "meaning":  "日本（に↓ほ↑ん↓）"

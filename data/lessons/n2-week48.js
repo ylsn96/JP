@@ -385,7 +385,7 @@
                 { "text": "積み上げてきた", "reading": "つみあげてきた", "romaji": "tsumiagete kita" },
                 { "text": "実力", "reading": "じつりょく", "romaji": "jitsuryoku" },
                 { "text": "を信じて", "reading": "をしんじて", "romaji": "o shinjite" },
-                { "text": "臨もう。", "reading": "にのぞもう。", "romaji": "ni nozomou." }
+                { "text": "臨もう。", "reading": "のぞもう。", "romaji": "nozomou." }
               ],
               "plain_jp": "これまで積み上げてきた実力を信じて臨もう。",
               "zh": "相信自己一路积累起来的实力，从容应战吧。"

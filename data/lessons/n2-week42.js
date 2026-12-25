@@ -909,8 +909,8 @@
                                                                  "tokens":  [
                                                                                 {
                                                                                     "text":  "今週中",
-                                                                                    "reading":  "こんしゅうちゅう",
-                                                                                    "romaji":  "Konshuuchuu"
+                                                                                    "reading":  "こんしゅうじゅう",
+                                                                                    "romaji":  "Konshuujuu"
                                                                                 },
                                                                                 {
                                                                                     "text":  "に",
