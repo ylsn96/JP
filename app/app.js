@@ -123,14 +123,60 @@
     }).join("") + `</span>`;
   }
 
-  // Audio playback: tries optional local MP3 first, falls back cleanly to Web Speech API
-  function speakJapanese(text, audioRelPath) {
-    if (audioRelPath) {
-      const audio = new Audio(`../${audioRelPath}`);
-      audio.playbackRate = state.speechRate;
-      audio.play().catch(() => speakTTS(text));
-      return;
+  // Preload system voices (Chrome/Android populates voices asynchronously)
+  let cachedVoices = [];
+  let activeOnlineAudio = null;
+  if ("speechSynthesis" in window) {
+    const refreshVoices = () => {
+      try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch (_) {}
+    };
+    refreshVoices();
+    window.speechSynthesis.onvoiceschanged = refreshVoices;
+  }
+
+  function stopAllAudio() {
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
     }
+    if (activeOnlineAudio) {
+      try { activeOnlineAudio.pause(); } catch (_) {}
+      activeOnlineAudio = null;
+    }
+  }
+
+  // Fallback Japanese TTS for Android phones without Japanese system voice packs (e.g. HyperOS / MIUI)
+  function speakOnlineJapanese(cleanText) {
+    const chunks = (cleanText.match(/[^。！？!?]+[。！？!?]?/g) || [cleanText])
+      .map(s => s.trim())
+      .filter(Boolean);
+    if (!chunks.length) return;
+
+    let idx = 0;
+    const playNext = () => {
+      if (idx >= chunks.length) {
+        activeOnlineAudio = null;
+        return;
+      }
+      const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(chunks[idx])}&le=jap`;
+      const audio = new Audio(url);
+      audio.playbackRate = state.speechRate;
+      activeOnlineAudio = audio;
+      audio.onended = () => {
+        idx++;
+        playNext();
+      };
+      audio.onerror = () => {
+        activeOnlineAudio = null;
+      };
+      audio.play().catch(() => {
+        activeOnlineAudio = null;
+      });
+    };
+    playNext();
+  }
+
+  // Audio playback: uses native Japanese system voice when available, otherwise falls back to online Japanese voice
+  function speakJapanese(text) {
     speakTTS(text);
   }
 
@@ -148,19 +194,24 @@
   }
 
   function speakTTS(text) {
-    if (!("speechSynthesis" in window)) {
-      alert("当前浏览器不支持语音合成，请使用 Edge / Chrome 打开，或运行 scripts/generate_audio.py 生成离线 MP3。");
-      return;
-    }
     const cleanText = sanitizeForTTS(text);
     if (!cleanText) return;
-    window.speechSynthesis.cancel();
+    stopAllAudio();
+
+    const hasSpeech = "speechSynthesis" in window;
+    const voices = hasSpeech ? (window.speechSynthesis.getVoices() || cachedVoices) : [];
+    const jpVoices = voices.filter(v => v.lang && /^ja([-_]|$)/i.test(v.lang));
+
+    // If the device has no Japanese TTS voice (common on mainland China Android phones), use online Japanese voice
+    if (!hasSpeech || jpVoices.length === 0) {
+      speakOnlineJapanese(cleanText);
+      return;
+    }
+
     const utter = new SpeechSynthesisUtterance(cleanText);
     utter.lang = "ja-JP";
     utter.rate = state.speechRate;
-    const voices = window.speechSynthesis.getVoices();
-    const jpVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
-    const preferred = jpVoices.find(v => /nanami|haruka|kyoko|google/i.test(v.name)) || jpVoices[0];
+    const preferred = jpVoices.find(v => /nanami|haruka|kyoko|o-ren|google/i.test(v.name)) || jpVoices[0];
     if (preferred) utter.voice = preferred;
     window.speechSynthesis.speak(utter);
   }
