@@ -145,6 +145,7 @@
   }
 
   // Fallback Japanese TTS for Android phones without Japanese system voice packs (e.g. HyperOS / MIUI)
+  // Uses Baidu JP TTS (reliable for single words & full sentences in mainland China) with Youdao JP TTS fallback
   function speakOnlineJapanese(cleanText) {
     const chunks = (cleanText.match(/[^。！？!?]+[。！？!?]?/g) || [cleanText])
       .map(s => s.trim())
@@ -152,27 +153,38 @@
     if (!chunks.length) return;
 
     let idx = 0;
-    const playNext = () => {
+    const playChunk = (useBackup) => {
       if (idx >= chunks.length) {
         activeOnlineAudio = null;
         return;
       }
-      const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(chunks[idx])}&le=jap`;
+      const enc = encodeURIComponent(chunks[idx]);
+      const url = useBackup
+        ? `https://dict.youdao.com/dictvoice?audio=${enc}&le=jap`
+        : `https://fanyi.baidu.com/gettts?lan=jp&text=${enc}&spd=3&source=web`;
       const audio = new Audio(url);
       audio.playbackRate = state.speechRate;
       activeOnlineAudio = audio;
       audio.onended = () => {
         idx++;
-        playNext();
+        playChunk(false);
       };
       audio.onerror = () => {
-        activeOnlineAudio = null;
+        if (!useBackup) {
+          playChunk(true);
+        } else {
+          activeOnlineAudio = null;
+        }
       };
       audio.play().catch(() => {
-        activeOnlineAudio = null;
+        if (!useBackup) {
+          playChunk(true);
+        } else {
+          activeOnlineAudio = null;
+        }
       });
     };
-    playNext();
+    playChunk(false);
   }
 
   // Audio playback: uses native Japanese system voice when available, otherwise falls back to online Japanese voice
